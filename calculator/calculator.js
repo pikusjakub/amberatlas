@@ -244,7 +244,15 @@
     $("#lead-yield").value = result.annualYield.toFixed(0);
     $("#lead-source").value = result.source;
     $("#lead-time").value = new Date().toISOString();
-    $("#lead-page").value = window.location.href;
+    const leadPage = new URL(window.location.href);
+    if (document.referrer && !leadPage.searchParams.has("ref")) {
+      const previous = new URL(document.referrer);
+      const city = previous.pathname.match(/^\/(panneaux-solaires-[a-z-]+)\/$/);
+      if (previous.origin === leadPage.origin && city) {
+        leadPage.searchParams.set("ref", city[1]);
+      }
+    }
+    $("#lead-page").value = leadPage.href;
   }
 
   function renderResult(result) {
