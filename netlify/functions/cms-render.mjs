@@ -205,11 +205,11 @@ async function conseilsIndex(store) {
     ? `<div class="content-grid">${items.map(x => `<article class="article-card">${x.imageUrl ? `<a class="article-card-media" href="/conseils/${encodeURIComponent(x.slug)}/"><img src="${escapeHtml(x.imageUrl)}" alt="${escapeHtml(x.imageAlt || x.title)}" loading="lazy"></a>` : ""}<div class="article-card-body"><div class="article-meta"><span>${escapeHtml(formatDateFr(x.date))}</span><span>·</span><span>${escapeHtml(x.author || "Amber Atlas")}</span></div><h2><a href="/conseils/${encodeURIComponent(x.slug)}/">${escapeHtml(x.title)}</a></h2><p>${escapeHtml(x.excerpt || "")}</p><a class="article-card-link" href="/conseils/${encodeURIComponent(x.slug)}/">Lire l’article →</a></div></article>`).join("")}</div>`
     : `<div class="empty-state"><h2>Les premiers articles arrivent bientôt</h2><p>Nous préparons des analyses pratiques sur le photovoltaïque, le stockage d’énergie et la rentabilité des projets pour les entreprises au Maroc.</p></div>`;
 
-  const body = `<main><section class="content-hero"><div class="container"><div class="kicker">Expertise Amber Atlas</div><h1>Conseils photovoltaïques pour les entreprises au Maroc</h1><p>Analyses, guides et réponses pratiques pour préparer un investissement solaire adapté à votre activité, votre consommation et votre localisation.</p></div></section><section class="content-main"><div class="container">${cards}<div class="cta-box content-cta"><div><h3>Vous préparez un projet photovoltaïque ?</h3><p>Utilisez notre calculateur ou contactez l’équipe Amber Atlas pour une première analyse de votre site.</p></div><div><a class="btn btn-primary" href="/calculator/">Calculateur solaire</a></div></div></div></section></main>`;
+  const body = `<main><section class="content-hero"><div class="container"><div class="kicker">Expertise Amber Atlas</div><h1>Prix des panneaux solaires et conseils photovoltaïques au Maroc</h1><p>Comparez les coûts des modules et d’une installation complète, la rentabilité d’une centrale solaire pour entreprise, l’orientation des panneaux et l’intérêt des batteries. Nos guides permettent de préparer un devis selon votre consommation et votre activité.</p></div></section><section class="content-main"><div class="container">${cards}<div class="cta-box content-cta"><div><h3>Vous préparez un projet photovoltaïque ?</h3><p>Utilisez notre calculateur ou contactez l’équipe Amber Atlas pour une première analyse de votre site.</p></div><div><a class="btn btn-primary" href="/calculator/">Calculateur solaire</a></div></div></div></section></main>`;
 
   return page({
-    title: "Conseils photovoltaïques au Maroc | Amber Atlas",
-    description: "Guides et analyses sur le photovoltaïque, le stockage d’énergie et l’autoconsommation pour les entreprises au Maroc.",
+    title: "Prix des panneaux solaires et conseils Maroc | Amber Atlas",
+    description: "Guides sur le prix des panneaux solaires au Maroc, le coût d’une installation, les batteries, le rendement et l’autoconsommation des entreprises.",
     canonical: `${base}/conseils/`,
     body,
     active: "conseils"
@@ -226,15 +226,18 @@ async function articlePage(store, slug) {
   // SEO enhancements preserve CMS article bodies and the published slugs.
   const installationCostGuide = item.slug === "cout-installation-photovoltaique-entreprise-maroc";
   const seoTitle = installationCostGuide
-    ? "Prix installation solaire au Maroc : coûts et devis pour entreprises"
+    ? "Prix installation solaire Maroc : 10, 30, 50, 100 et 200 kWc"
     : item.title;
   const seoDescription = installationCostGuide
-    ? "Prix d'une installation solaire au Maroc : comprendre le coût selon la puissance, la toiture, le stockage et demander un devis gratuit pour entreprise."
-    : description;
-  const costGuideExtra = installationCostGuide
-    ? `<section class="card why"><h2>Quel est le prix d'une installation solaire au Maroc en 2026 ?</h2><p>Le coût d'un projet photovoltaïque dépend de la puissance, de la complexité du montage, des consommations, des protections électriques et du stockage éventuel. Comparez un projet de 10, 30, 50 ou 100 kWc sur la base d'un même périmètre : modules, onduleur, structure, pose, mise en service et maintenance. Sans ces éléments, un tarif au kWc peut induire en erreur.</p><p>Pour une estimation liée à votre site, <a href="/calculator/">ouvrez le calculateur solaire</a> puis <a href="/#kontakt">demandez un devis gratuit</a>. Précisez votre ville, vos consommations en kWh, le type de toiture et l'intérêt éventuel d'un <a href="/solutions/stockage-energie-entreprises-maroc/">stockage par batteries</a>.</p><h2>Installation photovoltaïque avec ou sans batterie ?</h2><p>Le stockage peut augmenter l'autoconsommation dans certains profils de consommation, mais son prix, sa durée de vie, les pertes et les fonctions de secours doivent être pris en compte dans la rentabilité.</p></section>`
-    : "";
-  const seoExtra = costGuideExtra;
+    ? "Comparez des exemples de budget solaire en DH pour 10 à 200 kWc au Maroc : puissance, coûts, autoconsommation et devis gratuit pour entreprise."
+    : item.slug === "quel-est-le-prix-d-un-panneau-solaire-de-700w-ou-800w-au-maroc"
+      ? "Prix indicatif des panneaux solaires 700 W et 800 W au Maroc : 900 à 1 300 DH par module selon notre guide d’octobre 2026. Comparez rendement et coût posé."
+      : description;
+  const seoExtra = installationCostGuide
+    ? `<section class="card why"><h2>Prix d’une installation solaire au Maroc : exemples de budget en DH</h2><p>Pour une première simulation d’entreprise, le calculateur Amber Atlas emploie une hypothèse uniforme de 9 500 DH/kWc, hors TVA et sans batterie. À partir de cette hypothèse, voici les montants calculés :</p><ul><li>10 kWc : 95 000 DH</li><li>30 kWc : 285 000 DH</li><li>50 kWc : 475 000 DH</li><li>100 kWc : 950 000 DH</li><li>200 kWc : 1 900 000 DH</li></ul><p>Il ne s’agit pas d’un tarif de vente, ni d’une moyenne des prix du marché. Le coût réel dépend de la puissance, du matériel, de la structure et des travaux nécessaires ; le financement et les travaux supplémentaires ne sont pas inclus.</p><h3>Exemple de calcul des économies d’une entreprise</h3><p>Si 60 000 kWh solaires sont effectivement consommés sur place chaque année et évitent 1,20 DH/kWh, l’économie brute illustrée est de 72 000 DH/an avant entretien et financement. L’investissement et l’autoconsommation doivent être validés pour chaque site.</p><p><a href="/calculator/">Simulez les économies de votre entreprise</a> ou <a href="/#kontakt">demandez un devis gratuit</a> à partir de vos factures.</p></section>`
+    : item.slug === "quel-est-le-prix-d-un-panneau-solaire-de-700w-ou-800w-au-maroc"
+      ? `<section class="card why"><h2>Prix du panneau seul ou installation solaire complète ?</h2><p>Pour comparer les devis, distinguez le coût des modules de celui de l’onduleur, des structures, du câblage, des protections et de l’installation. Consultez le <a href="/conseils/cout-installation-photovoltaique-entreprise-maroc/">budget d’une installation photovoltaïque complète au Maroc</a> et <a href="/#kontakt">demandez un devis solaire personnalisé</a>.</p></section>`
+      : "";
   // The 700 W / 800 W guide already provides its own introduction in CMS content.
   // Do not repeat its CMS excerpt above the article body.
   const showArticleExcerpt = item.slug !== "quel-est-le-prix-d-un-panneau-solaire-de-700w-ou-800w-au-maroc";
@@ -242,7 +245,7 @@ async function articlePage(store, slug) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: seoTitle,
-    description,
+    description: seoDescription,
     datePublished: item.date,
     dateModified: item.updatedAt || item.date,
     mainEntityOfPage: canonical,
@@ -255,7 +258,7 @@ async function articlePage(store, slug) {
     ...(item.imageUrl ? { image: absoluteUrl(item.imageUrl) } : {})
   };
 
-  const body = `<main><section class="content-main"><article class="article-shell"><div class="breadcrumbs"><a href="/">Accueil</a> / <a href="/conseils/">Conseils</a> / ${escapeHtml(item.title)}</div><header class="article-header"><div class="kicker">Conseils Amber Atlas</div><h1>${escapeHtml(seoTitle)}</h1><div class="article-meta"><span>${escapeHtml(formatDateFr(item.date))}</span><span>·</span><span>${escapeHtml(item.author || "Amber Atlas")}</span></div>${showArticleExcerpt && description ? `<p class="article-lead">${escapeHtml(description)}</p>` : ""}</header>${item.imageUrl ? `<img class="article-cover" src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt || item.title)}">` : ""}<div class="article-content">${item.content}</div>${seoExtra}<section class="card why"><h2>Solutions professionnelles associées</h2><p><a href="/solutions/solaire-hotels-maroc/">Photovoltaïque pour hôtels</a> · <a href="/solutions/photovoltaique-industriel-maroc/">Installations industrielles</a> · <a href="/solutions/pompage-solaire-agricole-maroc/">Pompage solaire</a> · <a href="/solutions/stockage-energie-entreprises-maroc/">Stockage d’énergie</a> · <a href="/solutions/">Toutes les solutions B2B</a></p></section>${sharePanel(canonical)}<div class="article-actions"><a class="btn btn-secondary" href="/solutions/">Solutions pour entreprises</a><a class="btn btn-secondary" href="/conseils/">Tous les conseils</a><a class="btn btn-primary" href="/#kontakt">Parler de votre projet</a></div></article></section></main>`;
+  const body = `<main><section class="content-main"><article class="article-shell"><div class="breadcrumbs"><a href="/">Accueil</a> / <a href="/conseils/">Conseils</a> / ${escapeHtml(item.title)}</div><header class="article-header"><div class="kicker">Conseils Amber Atlas</div><h1>${escapeHtml(seoTitle)}</h1><div class="article-meta"><span>${escapeHtml(formatDateFr(item.date))}</span><span>·</span><span>${escapeHtml(item.author || "Amber Atlas")}</span></div>${showArticleExcerpt && description ? `<p class="article-lead">${escapeHtml(description)}</p>` : ""}</header>${item.imageUrl ? `<img class="article-cover" src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt || item.title)}">` : ""}${installationCostGuide ? seoExtra : ""}<div class="article-content">${item.content}</div>${installationCostGuide ? "" : seoExtra}<section class="card why"><h2>Solutions professionnelles associées</h2><p><a href="/solutions/solaire-hotels-maroc/">Photovoltaïque pour hôtels</a> · <a href="/solutions/photovoltaique-industriel-maroc/">Installations industrielles</a> · <a href="/solutions/pompage-solaire-agricole-maroc/">Pompage solaire</a> · <a href="/solutions/stockage-energie-entreprises-maroc/">Stockage d’énergie</a> · <a href="/solutions/">Toutes les solutions B2B</a></p></section>${sharePanel(canonical)}<div class="article-actions"><a class="btn btn-secondary" href="/solutions/">Solutions pour entreprises</a><a class="btn btn-secondary" href="/conseils/">Tous les conseils</a><a class="btn btn-primary" href="/#kontakt">Parler de votre projet</a></div></article></section></main>`;
 
   return page({
     title: `${seoTitle} | Amber Atlas`,
@@ -275,7 +278,7 @@ async function articlePage(store, slug) {
 // FAQ is intentionally concise; the complete source answer remains in Netlify Blobs.
 // Keep the HTML and FAQPage JSON-LD based on the same visible summary.
 function faqShortAnswer(html, maxWords = 105) {
-  const cleaned = stripHtml(String(html || "")).replace(/\s+/g, " ").trim();
+  const cleaned = stripHtml(String(html || "")).replace(/https?:\/\/[^\s]+/gi, "").replace(/\s+/g, " ").trim();
   if (!cleaned) return "";
   const sentences = cleaned.match(/[^.!?]+(?:[.!?]+|$)/g) || [cleaned];
   const selected = [];
@@ -306,6 +309,7 @@ function faqTopicLink(question) {
   if (/batter|stockage|coupure|autonomie/.test(q)) return ["/solutions/stockage-energie-entreprises-maroc/", "Stockage d’énergie"];
   if (/chambre froide|froid/.test(q)) return ["/solutions/chambres-froides-solaires-maroc/", "Solutions de froid"];
   if (/entrep[oô]t|logist/.test(q)) return ["/solutions/solaire-entrepots-logistique-maroc/", "Solaire logistique"];
+  if (/prix|co[uû]t|tarif|devis/.test(q)) return ["/conseils/cout-installation-photovoltaique-entreprise-maroc/", "Budget et prix d’une installation solaire"];
   if (/industr|usine|entreprise/.test(q)) return ["/solutions/photovoltaique-industriel-maroc/", "Photovoltaïque industriel"];
   return ["/conseils/", "Articles et conseils détaillés"];
 }
@@ -331,11 +335,11 @@ async function faqPage(store) {
       }
     : null;
 
-  const body = `<main><section class="content-hero"><div class="container"><div class="kicker">Questions fréquentes</div><h1>FAQ sur le photovoltaïque au Maroc</h1><p>Des réponses claires aux questions des entreprises, hôtels, exploitations agricoles et sites industriels qui étudient un projet solaire.</p></div></section><section class="content-main"><div class="container">${list}<section class="card why"><h2>Solutions professionnelles associées</h2><p><a href="/solutions/solaire-hotels-maroc/">Photovoltaïque pour hôtels</a> · <a href="/solutions/photovoltaique-industriel-maroc/">Installations industrielles</a> · <a href="/solutions/pompage-solaire-agricole-maroc/">Pompage solaire</a> · <a href="/solutions/stockage-energie-entreprises-maroc/">Stockage d’énergie</a> · <a href="/solutions/">Toutes les solutions B2B</a></p></section><div class="cta-box content-cta"><div><h3>Vous n’avez pas trouvé votre réponse ?</h3><p>Décrivez votre projet à l’équipe Amber Atlas ou utilisez le calculateur solaire.</p></div><div><a class="btn btn-primary" href="/#kontakt">Nous contacter</a></div></div></div></section></main>`;
+  const body = `<main><section class="content-hero"><div class="container"><div class="kicker">Questions fréquentes</div><h1>FAQ panneaux solaires au Maroc : prix, puissance et rentabilité</h1><p>Préparez votre projet photovoltaïque avec des réponses sur les prix des panneaux, les kWc, la production, les batteries et les économies en dirhams.</p></div></section><section class="content-main"><div class="container">${list}<section class="card why"><h2>Repères de budget pour une entreprise au Maroc</h2><p>À titre d’exemple, avec l’hypothèse de 9 500 DH/kWc du calculateur Amber Atlas, 30 kWc représentent 285 000 DH et 50 kWc représentent 475 000 DH (hors TVA et sans batterie). Ce sont des simulations, pas des prix de vente. Pour connaître le coût réel, consultez le <a href="/conseils/cout-installation-photovoltaique-entreprise-maroc/">guide du prix d’une installation solaire</a>, puis utilisez le <a href="/calculator/">calculateur photovoltaïque</a>.</p></section><section class="card why"><h2>Solutions professionnelles associées</h2><p><a href="/solutions/solaire-hotels-maroc/">Photovoltaïque pour hôtels</a> · <a href="/solutions/photovoltaique-industriel-maroc/">Installations industrielles</a> · <a href="/solutions/pompage-solaire-agricole-maroc/">Pompage solaire</a> · <a href="/solutions/stockage-energie-entreprises-maroc/">Stockage d’énergie</a> · <a href="/solutions/">Toutes les solutions B2B</a></p></section><div class="cta-box content-cta"><div><h3>Vous n’avez pas trouvé votre réponse ?</h3><p>Décrivez votre projet à l’équipe Amber Atlas ou utilisez le calculateur solaire.</p></div><div><a class="btn btn-primary" href="/#kontakt">Nous contacter</a></div></div></div></section></main>`;
 
   return page({
-    title: "FAQ photovoltaïque au Maroc | Amber Atlas",
-    description: "Réponses aux questions fréquentes sur les panneaux solaires, l’autoconsommation, le stockage et les projets photovoltaïques au Maroc.",
+    title: "FAQ panneaux solaires Maroc : prix et installation | Amber Atlas",
+    description: "Questions fréquentes sur les prix des panneaux solaires au Maroc, le coût d’une installation, la puissance nécessaire, les batteries et la rentabilité.",
     canonical: `${base}/faq-photovoltaique-maroc/`,
     body,
     schema,
